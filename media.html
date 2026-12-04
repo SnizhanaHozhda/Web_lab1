@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Гожда Сніжана">
+  <meta name="description" content="Медіатека інтернет-магазину PC_STORE">
+  <meta name="keywords" content="PC_STORE, відео, аудіо, медіатека">
+  <title>Медіатека — PC_STORE</title>
+  <link rel="stylesheet" type="text/css" href="forms.css">
+  <script>
+    /* вибір відео зі списку */
+    function set_vrec() {
+      var by_sel = document.getElementById("is_v_sel");
+      var my_v = document.getElementById("myVideo1");
+      var my_a = document.getElementById("myAudio1");
+      my_v.src = by_sel.value;
+      my_v.play();
+      my_a.pause();
+      document.getElementById("vcap").innerHTML = by_sel.options[by_sel.selectedIndex].text;
+    }
+ 
+    /* вибір аудіо зі списку */
+    function set_arec() {
+      var a_sel = document.getElementById("is_a_sel");
+      var my_a = document.getElementById("myAudio1"); 
+      var my_v = document.getElementById("myVideo1");
+      my_a.src = a_sel.value;
+      my_a.play();
+      my_v.pause();
+      document.getElementById("acap").innerHTML = a_sel.options[a_sel.selectedIndex].text;
+    }
+ 
+    /* перевірка підтримки відеоформатів */
+    function checkVideo() {
+      if (!document.createElement("video").canPlayType) {
+        document.getElementById("checkVideoResult").innerHTML = "Вибачте. Тег video не підтримується.";
+        return;
+      }
+      var vidTest = document.createElement("video");
+      var oggTest = vidTest.canPlayType('video/ogg; codecs="theora, vorbis"');
+      if (!oggTest) {
+        var h264Test = vidTest.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
+        if (!h264Test) {
+          document.getElementById("checkVideoResult").innerHTML = "Вибачте. Не підтримує.";
+        } else {
+          if (h264Test == "probably") {
+            document.getElementById("checkVideoResult").innerHTML = "Так!";
+          } else {
+            document.getElementById("checkVideoResult").innerHTML = "Частково підтримує.";
+          }
+        }
+      } else {
+        if (oggTest == "probably") {
+          document.getElementById("checkVideoResult").innerHTML = "Так!";
+        } else {
+          document.getElementById("checkVideoResult").innerHTML = "Частково підтримує.";
+        }
+      }
+    }
+  </script>
+</head>
+<body onload="checkVideo()">
+ 
+<nav id="top-nav">
+  <a href="menu.html" style="font-weight:bold;">☰ Меню</a>
+</nav>
+ 
+<main class="content">
+ 
+  <h1>Медіатека PC_STORE</h1>
+ 
+  <!-- Меню бібліотеки на тегах форм -->
+  <form id="media-form" action="#" method="get" onsubmit="return false;">
+    <fieldset class="box">
+      <legend style="text-decoration:underline;">Меню медіатеки</legend>
+ 
+      <p class="row">
+        <label for="is_v_sel" class="lbl">Відео</label>
+        <select id="is_v_sel" name="is_v_sel" class="fld">
+          <option value="video1.mp4">Огляд клавіатури</option>
+          <option value="video2.mp4">Огляд миші</option>
+        </select>
+        <button type="button" onclick="set_vrec()">Дивитись</button>
+      </p>
+ 
+      <p class="row">
+        <label for="is_a_sel" class="lbl">Аудіо</label>
+        <select id="is_a_sel" name="is_a_sel" class="fld">
+          <option value="audio1.mp3">Вітання від PC_STORE</option>
+          <option value="audio2.mp3">Фонова музика</option>
+        </select>
+        <button type="button" onclick="set_arec()">Слухати</button>
+      </p>
+ 
+      <p class="row">
+        <span class="lbl">Підтримка відео:</span>
+        <span id="checkVideoResult"></span>
+      </p>
+    </fieldset>
+  </form>
+ 
+  <figure>
+    <video id="myVideo1" controls width="480">
+      <source src="video1.mp4" type="video/mp4">
+      <source src="video1.ogv" type="video/ogg">
+      Ваш браузер не підтримує тег video.
+    </video>
+    <figcaption id="vcap">Огляд клавіатури</figcaption>
+  </figure>
+ 
+  <figure>
+    <audio id="myAudio1" controls>
+      <source src="audio1.mp3" type="audio/mpeg">
+      <source src="audio1.ogg" type="audio/ogg">
+      Ваш браузер не підтримує тег audio.
+    </audio>
+    <figcaption id="acap">Вітання від PC_STORE</figcaption>
+  </figure>
+ 
+  <p><a href="menu.html" style="font-weight:bold;">← Перейти до сторінки меню</a></p>
+ 
+</main>
+ 
+</body>
+</html>
+ 
